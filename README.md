@@ -1,12 +1,40 @@
+<div align="center">
+
 # NOBLESS
 
-Building Intelligence. Creating Possibilities.
+**Building Intelligence. Creating Possibilities.**
 
-NOBLESS is a technology company focused on two products:
+Technology rooted in Morocco. Built for a global future.
 
-- **NOBLESS.AI** — AI data infrastructure and data commerce.
-- **NOB.AI** — Personal AI, with multilingual and cultural intelligence.
+</div>
 
-This public repository hosts the corporate website. Product engineering is maintained separately in private repositories. No private source code, datasets, credentials, or model weights belong here.
+---
 
-The two products have independent release lifecycles. Shared interfaces are versioned and designed to avoid tight coupling.
+## Our mission
+
+Build responsible intelligence infrastructure and personal AI technology that make intelligence more accessible across languages, cultures and communities.
+
+## Our products
+
+| Product | Focus |
+| :--- | :--- |
+| **NOBLESS.AI** | Data infrastructure for artificial intelligence: quality, provenance, evaluation and responsible data commerce. |
+| **NOB.AI** | Personal intelligence: multilingual understanding, cultural context, memory and permissioned assistance. |
+
+## Engineering principles
+
+- Intelligence with integrity: evidence, transparency and responsible development.
+- Data quality and provenance before scale.
+- Privacy, security and user control by design.
+- Independent engineering and responsible use of open technology.
+- Global ambition with deep respect for local languages and cultures.
+
+## Repository
+
+This repository contains the public corporate website, including English, French and Arabic pages. Product research, internal infrastructure and proprietary engineering are maintained separately.
+
+Product descriptions communicate our direction; they do not imply that every planned capability has been released.
+
+---
+
+**NOBLESS** · Morocco · © 2026
