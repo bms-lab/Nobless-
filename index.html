@@ -1,162 +1,45 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>NOBLESS</title>
-<meta name="description" content="NOBLESS is a technology company from Morocco. We build AI for the languages and economies the world's models still miss." />
-<meta name="theme-color" content="#000000" />
-<link rel="canonical" href="https://nobless.world/" />
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-<meta property="og:title" content="NOBLESS" />
-<meta property="og:description" content="Technology that moves us forward." />
-<meta property="og:image" content="/og.png" />
-<meta property="og:type" content="website" />
-<meta name="twitter:card" content="summary_large_image" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
-<style>
-  :root { --fg:#f2f2f0; --mute:#8a8a86; --line:#1d1d1c; --panel:#0a0a0a; --green:#36d399; --amber:#e8a23b; --red:#ff5a4e; }
-  * { box-sizing:border-box; }
-  html { overflow-x:clip; scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
-  body { margin:0; background:#000; color:var(--fg); font:16px/1.6 "Inter",system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
-  a { color:inherit; text-decoration:none; }
-  :focus-visible { outline:2px solid var(--fg); outline-offset:3px; }
-  .skip { position:absolute; left:-999px; } .skip:focus { left:16px; top:16px; background:#fff; color:#000; padding:8px 12px; z-index:99; }
-  .wrap { max-width:1320px; margin:0 auto; padding:0 32px; }
-  .eyebrow { font:500 11px/1.4 "Montserrat",sans-serif; letter-spacing:.32em; text-transform:uppercase; color:var(--mute); }
-  .wordmark { font-family:"Montserrat",sans-serif; font-weight:400; letter-spacing:.46em; text-transform:uppercase; }
-
-  /* Header */
-  header { position:fixed; inset:0 0 auto; z-index:50; border-bottom:1px solid transparent; transition:background .3s, border-color .3s; }
-  header.solid { background:rgba(0,0,0,.84); backdrop-filter:blur(16px); border-color:var(--line); }
-  header .wrap { display:flex; align-items:center; height:76px; gap:36px; }
-  .brand { display:flex; align-items:center; gap:14px; font-size:15px; }
-  .brand svg { flex:none; }
-  nav { margin-left:auto; display:flex; align-items:center; gap:32px; font-size:14px; color:#bdbdb9; }
-  nav a:hover { color:#fff; }
-  .pill { padding:10px 18px; border:1px solid #fff; border-radius:2px; color:#fff !important; font-weight:500; }
-  .pill:hover { background:#fff; color:#000 !important; }
-  @media (max-width:820px) { nav a:not(.pill) { display:none; } }
-
-  /* Hero */
-  .hero { position:relative; min-height:100svh; display:flex; align-items:center; overflow:hidden; border-bottom:1px solid var(--line); }
-  .hero canvas { position:absolute; inset:0; width:100%; height:100%; }
-  .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.75) 38%,rgba(0,0,0,0) 70%); pointer-events:none; }
-  .hero .wrap { position:relative; z-index:1; width:100%; padding-top:120px; padding-bottom:110px; }
-  h1 { font-size:clamp(44px,6.6vw,104px); line-height:1; letter-spacing:-.04em; font-weight:500; margin:26px 0 0; max-width:12ch; }
-  .hero p { font-size:clamp(17px,1.6vw,21px); color:#c8c8c4; margin:30px 0 0; max-width:540px; font-weight:300; }
-  .cta { display:flex; gap:14px; flex-wrap:wrap; margin-top:40px; }
-  .btn { display:inline-flex; align-items:center; gap:12px; padding:15px 24px; background:#fff; color:#000; font-weight:500; font-size:15px; border:1px solid #fff; border-radius:2px; transition:background .2s, color .2s; }
-  .btn:hover { background:transparent; color:#fff; }
-  .btn.ghost { background:transparent; color:#fff; border-color:#444; }
-  .btn.ghost:hover { border-color:#fff; }
-  .scroll { position:absolute; left:32px; bottom:28px; z-index:1; }
-
-  /* Language strip */
-  .strip { border-bottom:1px solid var(--line); overflow:hidden; white-space:nowrap; padding:22px 0; }
-  .strip .track { display:inline-flex; gap:56px; animation:slide 40s linear infinite; font:400 14px/1 "Montserrat",sans-serif; letter-spacing:.3em; text-transform:uppercase; color:#9a9a96; }
-  .strip .track span::before { content:"◆"; margin-right:56px; color:#3a3a38; font-size:9px; vertical-align:middle; }
-  @keyframes slide { to { transform:translateX(-50%); } }
-
-  section { border-bottom:1px solid var(--line); }
-  .pad { padding:130px 0; }
-  .head { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:end; margin-bottom:64px; }
-  h2 { font-size:clamp(36px,4.6vw,72px); line-height:1.02; letter-spacing:-.035em; font-weight:500; margin:18px 0 0; }
-  .head p { color:#a8a8a4; font-size:18px; font-weight:300; margin:0; max-width:520px; justify-self:end; }
-  @media (max-width:900px) { .head { grid-template-columns:1fr; } .head p { justify-self:start; } }
-
-  /* Platform */
-  .platform { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
-  .tile { position:relative; background:#000; padding:36px 32px; min-height:520px; display:flex; flex-direction:column; gap:18px; overflow:hidden; transition:background .35s; }
-  .tile canvas { position:absolute; left:0; right:0; bottom:0; width:100%; height:46%; opacity:.9; }
-  .tile:hover { background:var(--panel); }
-  .tile .top { display:flex; justify-content:space-between; }
-  .tile .top b { color:var(--c); font-weight:500; }
-  .tile h3 { font-size:clamp(28px,2.4vw,38px); letter-spacing:-.03em; font-weight:500; margin:6px 0 0; line-height:1.05; }
-  .tile p { margin:0; color:#b4b4b0; font-weight:300; max-width:34ch; position:relative; }
-  .tile .go { position:relative; font-size:14px; color:var(--c); }
-  .tile::before { content:""; position:absolute; left:0; top:0; height:2px; width:100%; background:var(--c); transform:scaleX(.1); transform-origin:left; transition:transform .5s cubic-bezier(.2,.7,.2,1); }
-  .tile:hover::before, .tile:focus-visible::before { transform:scaleX(1); }
-  @media (max-width:980px) { .platform { grid-template-columns:1fr; } .tile { min-height:420px; } }
-  .platform-foot { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; align-items:center; margin-top:36px; }
-
-  /* Statement */
-  .statement { padding:150px 0; }
-  .statement p { font-size:clamp(30px,4.2vw,64px); line-height:1.1; letter-spacing:-.035em; font-weight:400; margin:0; max-width:20ch; }
-  .statement em { font-style:normal; color:#6f6f6b; }
-
-  /* NOB.ai teaser */
-  .teaser { position:relative; min-height:100svh; display:grid; place-items:center; text-align:center; overflow:hidden; background:#000; }
-  .teaser canvas { position:absolute; inset:0; width:100%; height:100%; }
-  .teaser .in { position:relative; padding:120px 32px; }
-  .teaser h2 { font-family:"Montserrat",sans-serif; font-weight:300; font-size:clamp(64px,12vw,180px); letter-spacing:.08em; margin:26px 0 0; line-height:1; }
-  .teaser p { font-size:clamp(18px,2vw,24px); color:#c4c4c0; font-weight:300; margin:26px auto 0; max-width:520px; }
-  .badge { display:inline-block; margin-top:38px; font:500 11px/1 "Montserrat",sans-serif; letter-spacing:.42em; text-transform:uppercase; border:1px solid #444; padding:14px 22px; }
-
-  /* Labs */
-  .labs { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
-  .lab { background:#000; padding:36px 32px 32px; display:flex; flex-direction:column; gap:14px; min-height:300px; }
-  .lab b { font-family:"Montserrat",sans-serif; font-weight:300; font-size:56px; letter-spacing:.02em; line-height:1; }
-  .lab h3 { margin:auto 0 0; font-size:22px; font-weight:500; letter-spacing:-.01em; }
-  .lab p { margin:0; color:#a8a8a4; font-weight:300; }
-  @media (max-width:980px) { .labs { grid-template-columns:1fr; } .lab { min-height:0; } }
-
-  /* Principles */
-  .principles { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); }
-  .principles div { padding:32px 28px 0 0; }
-  .principles div + div { padding-left:28px; border-left:1px solid var(--line); }
-  .principles h3 { font-size:20px; font-weight:500; margin:14px 0 8px; }
-  .principles p { margin:0; color:#a0a09c; font-weight:300; }
-  @media (max-width:980px) { .principles { grid-template-columns:1fr 1fr; gap:24px 0; } .principles div + div { padding-left:0; border-left:0; } }
-  @media (max-width:560px) { .principles { grid-template-columns:1fr; } }
-
-  /* Updates */
-  .updates { border-top:1px solid var(--line); }
-  .upd { display:grid; grid-template-columns:180px 1fr auto; gap:32px; padding:28px 0; border-bottom:1px solid var(--line); align-items:baseline; transition:padding .3s; }
-  .upd:hover { padding-left:12px; }
-  .upd h3 { margin:0; font-size:22px; font-weight:500; letter-spacing:-.01em; }
-  .upd .go { color:var(--mute); font-size:14px; }
-  @media (max-width:720px) { .upd { grid-template-columns:1fr; gap:6px; } }
-
-  /* Contact band */
-  .contact { padding:140px 0; }
-  .contact .wrap { display:flex; justify-content:space-between; align-items:end; gap:40px; flex-wrap:wrap; }
-
-  footer { padding:64px 0 36px; }
-  .ft { display:flex; justify-content:space-between; gap:48px; flex-wrap:wrap; }
-  .cols { display:flex; gap:72px; flex-wrap:wrap; }
-  .cols div { display:flex; flex-direction:column; gap:12px; font-size:14px; color:#b4b4b0; }
-  .cols a:hover { color:#fff; }
-  .legal { margin-top:64px; padding-top:24px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
-
-  .rv { opacity:0; transform:translateY(22px); transition:opacity 1s ease, transform 1s ease; }
-  .rv.in { opacity:1; transform:none; }
-  @media (prefers-reduced-motion:reduce) { .rv { opacity:1; transform:none; transition:none; } .strip .track { animation:none; } html { scroll-behavior:auto; } }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOBLESS — AI for every language. Every economy.</title>
+<meta name="description" content="NOBLESS is a technology company founded in Morocco. We build the data, the worlds and the products that teach AI to understand the people today's models still miss.">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://nobless.world/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=20261210">
+<meta property="og:site_name" content="NOBLESS">
+<meta property="og:title" content="NOBLESS — AI for every language. Every economy.">
+<meta property="og:description" content="A technology company founded in Morocco. Built for the world.">
+<meta property="og:image" content="https://nobless.world/og.png">
+<meta property="og:url" content="https://nobless.world/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"NOBLESS","url":"https://nobless.world/","logo":"https://nobless.world/brand/mark-512.png","foundingLocation":"Morocco","sameAs":["https://www.instagram.com/nobless.world/","https://huggingface.co/nobless-ai"]}</script>
+<script src="/assets/app.js?v=20261210" defer></script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg width="0" height="0" class="sr" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="facet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#3b3b3b"/></linearGradient>
-    <symbol id="logo" viewBox="0 0 64 64">
-      <rect width="64" height="64" rx="15" fill="#fff"/>
-      <path d="M15 13h9.5v38H15z" fill="#000"/>
-      <path d="M39.5 13H49v38h-9.5z" fill="#000"/>
-      <path d="M15 13h9.5L49 51h-9.5z" fill="url(#facet)"/>
-    </symbol>
+    <symbol id="mark" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#fff"/><g fill="#000"><path d="M14 12H24L40 36.6V12H50V52L24 23.1V52H14Z"/></g></symbol>
+    <symbol id="wm" viewBox="-4 -4 750 108"><g fill="none" stroke="currentColor" stroke-width="8.5"><path transform="translate(3.5 0)" d="M0 0V100M58 0V100M1.8 3L56.2 97"/><ellipse transform="translate(110 0)" cx="46" cy="50" rx="46" ry="46.5"/><path transform="translate(252 0)" d="M0 3.5H36a22.5 22.5 0 0 1 0 45H0M0 48.5H40a24 24 0 0 1 0 48H0M3.5 0V100"/><path transform="translate(372 0)" d="M3.5 0V96.5H52"/><path transform="translate(470 0)" d="M56 3.5H3.5V96.5H56M3.5 50H50M3.5 0V100"/><path id="wm-s" transform="translate(572 0)" d="M57 16C51 7 41 3.5 31 3.5C15 3.5 4 12 4 26C4 60 60 41 60 74C60 89 47 96.5 31 96.5C19 96.5 8 91 1.5 82"/><path transform="translate(678 0)" d="M57 16C51 7 41 3.5 31 3.5C15 3.5 4 12 4 26C4 60 60 41 60 74C60 89 47 96.5 31 96.5C19 96.5 8 91 1.5 82"/></g></symbol>
   </defs>
 </svg>
 <a class="skip" href="#main">Skip to content</a>
 
-<header id="top">
+<header class="site-header" id="top">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="NOBLESS home"><svg width="34" height="34" aria-hidden="true"><use href="#logo"/></svg><span class="wordmark">Nobless</span></a>
-    <nav aria-label="Main">
-      <a href="#platform">Products</a>
-      <a href="#nob-ai">NOB.ai</a>
+    <a class="brand" href="/" aria-label="NOBLESS home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><svg class="word" viewBox="-4 -4 750 108" aria-hidden="true"><use href="#wm"/></svg></a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#platform">Platform</a>
+      <a href="#worlds">Reality Worlds</a>
       <a href="#research">Research</a>
+      <a href="#nob-ai">NOB.ai</a>
       <a href="#company">Company</a>
       <a class="pill" href="#contact">Contact</a>
     </nav>
@@ -167,54 +50,120 @@
   <div class="hero">
     <canvas id="globe" aria-hidden="true"></canvas>
     <div class="wrap">
-      <span class="eyebrow">Nobless · Morocco to the world</span>
-      <h1>AI for every language. Every economy.</h1>
-      <p>NOBLESS builds the data, the worlds and the products that teach AI to understand the people today's models still miss.</p>
-      <div class="cta">
-        <a class="btn" href="https://nobless-ai.pages.dev/">Explore NOBLESS.AI →</a>
-        <a class="btn ghost" href="#platform">Our products</a>
+      <span class="eyebrow rv">Nobless · Morocco to the world</span>
+      <h1 class="h1 rv">AI for every language. Every economy.</h1>
+      <p class="lead rv">NOBLESS builds the data, the worlds and the products that teach AI to understand the people today's models still miss.</p>
+      <div class="cta rv">
+        <a class="btn" href="https://nobless-ai.pages.dev/">Explore NOBLESS.AI <span class="arr">→</span></a>
+        <a class="btn ghost" href="#platform">See the platform</a>
       </div>
     </div>
-    <span class="eyebrow scroll">Scroll</span>
+    <div class="hero-meta"><div class="wrap"><span class="eyebrow">Scroll</span><span class="eyebrow ar" lang="ar" dir="rtl">من المغرب إلى العالم</span></div></div>
   </div>
 
   <div class="strip" aria-label="Languages we work on">
     <div class="track">
-      <span>Moroccan Darija</span><span>Arabic dialects</span><span>Tachelhit</span><span>Code-switching</span><span>French</span><span>English</span><span>African languages</span>
-      <span aria-hidden="true">Moroccan Darija</span><span aria-hidden="true">Arabic dialects</span><span aria-hidden="true">Tachelhit</span><span aria-hidden="true">Code-switching</span><span aria-hidden="true">French</span><span aria-hidden="true">English</span><span aria-hidden="true">African languages</span>
+      <span>Moroccan Darija</span><span>Arabic dialects</span><span>Tachelhit</span><span>Tamazight</span><span>Code-switching</span><span>French</span><span>English</span><span>African languages</span>
+      <span aria-hidden="true">Moroccan Darija</span><span aria-hidden="true">Arabic dialects</span><span aria-hidden="true">Tachelhit</span><span aria-hidden="true">Tamazight</span><span aria-hidden="true">Code-switching</span><span aria-hidden="true">French</span><span aria-hidden="true">English</span><span aria-hidden="true">African languages</span>
     </div>
   </div>
 
   <section id="platform" class="pad">
     <div class="wrap">
       <div class="head">
-        <div class="rv"><span class="eyebrow">Platform · NOBLESS.AI</span><h2>Where AI learns<br/>to work.</h2></div>
-        <p class="rv">NOBLESS.AI is our data platform for AI labs and enterprises. Three products, one standard: licensed sources, native review and proof before release.</p>
+        <div class="rv"><span class="eyebrow">Platform · NOBLESS.AI</span><h2 class="h2">Where AI learns<br>to work.</h2></div>
+        <p class="rv">NOBLESS.AI is our data platform for AI labs and enterprises. Every source passes the same gates: rights, native review and evaluation before release.</p>
       </div>
+
+      <figure class="system rv" aria-label="How NOBLESS.AI turns licensed sources into training data for AI labs and enterprises">
+        <div class="system-bar mono"><span class="dots"><i></i><i></i><i></i></span><span>nobless.ai / pipeline</span><span>schematic</span></div>
+        <svg class="wide" viewBox="0 0 1200 430" role="img" aria-labelledby="sys-t">
+          <title id="sys-t">Sources flow through the NOBLESS.AI quality engine into three products used by AI labs, enterprises and agent builders.</title>
+          <text class="col" x="30" y="34">SOURCES</text><text class="col" x="350" y="34">QUALITY ENGINE</text><text class="col" x="680" y="34">PRODUCTS</text><text class="col" x="960" y="34">CUSTOMERS</text>
+          <g>
+            <path class="wire" d="M250 88C300 88 300 223 350 223M250 178C300 178 300 223 350 223M250 268C300 268 300 223 350 223M250 358C300 358 300 223 350 223"/>
+            <path class="flow" stroke="#8b8b86" d="M250 88C300 88 300 223 350 223M250 178C300 178 300 223 350 223M250 268C300 268 300 223 350 223M250 358C300 358 300 223 350 223"/>
+            <path class="wire" d="M590 223C635 223 635 118 680 118M590 223H680M590 223C635 223 635 328 680 328"/>
+            <path class="flow" stroke="#e8a23b" d="M590 223C635 223 635 118 680 118"/><path class="flow" stroke="#ff5a4e" d="M590 223H680"/><path class="flow" stroke="#36d399" d="M590 223C635 223 635 328 680 328"/>
+            <path class="wire" d="M900 118H960M900 118C930 118 930 223 960 223M900 223C930 223 930 118 960 118M900 223H960M900 223C930 223 930 328 960 328M900 328H960M900 328C930 328 930 223 960 223"/>
+            <path class="flow" stroke="#e8a23b" d="M900 118H960M900 118C930 118 930 223 960 223"/><path class="flow" stroke="#ff5a4e" d="M900 223C930 223 930 118 960 118M900 223H960"/><path class="flow" stroke="#36d399" d="M900 328H960M900 328C930 328 930 223 960 223"/>
+          </g>
+          <g class="node"><rect x="30" y="60" width="220" height="56"/><text x="48" y="84">Licensed speech &amp; text</text><text class="sub" x="48" y="103">consented · attributed</text></g>
+          <g class="node"><rect x="30" y="150" width="220" height="56"/><text x="48" y="174">Native speakers</text><text class="sub" x="48" y="193">review · correction</text></g>
+          <g class="node"><rect x="30" y="240" width="220" height="56"/><text x="48" y="264">Model outputs</text><text class="sub" x="48" y="283">failures · reasoning</text></g>
+          <g class="node"><rect x="30" y="330" width="220" height="56"/><text x="48" y="354">Real economies</text><text class="sub" x="48" y="373">souk · hanout · services</text></g>
+          <g class="node core"><rect x="350" y="60" width="240" height="326"/><text x="372" y="92">NOBLESS.AI</text><text class="sub" x="372" y="112">quality engine</text>
+            <text class="sub" x="372" y="170">01  rights &amp; provenance</text><text class="sub" x="372" y="200">02  native review</text><text class="sub" x="372" y="230">03  dedup &amp; PII scrub</text><text class="sub" x="372" y="260">04  evaluation gates</text><text class="sub" x="372" y="290">05  versioned release</text>
+            <rect x="372" y="330" width="196" height="1" fill="#2a2a28" stroke="none"/><text class="sub" x="372" y="360">proof before release</text></g>
+          <g class="node"><rect x="680" y="90" width="220" height="56"/><text x="698" y="114">NBL Multilingual</text><text class="sub" x="698" y="133">LAB 14 · speech &amp; text</text></g>
+          <g class="node"><rect x="680" y="195" width="220" height="56"/><text x="698" y="219">NBL Failure</text><text class="sub" x="698" y="238">LAB 17 · SFT · DPO · RM</text></g>
+          <g class="node"><rect x="680" y="300" width="220" height="56"/><text x="698" y="324">NBL Reality Worlds</text><text class="sub" x="698" y="343">LAB 19 · agent envs</text></g>
+          <g class="node"><rect x="960" y="90" width="210" height="56"/><text x="978" y="114">AI labs</text><text class="sub" x="978" y="133">post-training</text></g>
+          <g class="node"><rect x="960" y="195" width="210" height="56"/><text x="978" y="219">Enterprises</text><text class="sub" x="978" y="238">local-language AI</text></g>
+          <g class="node"><rect x="960" y="300" width="210" height="56"/><text x="978" y="324">Agent builders</text><text class="sub" x="978" y="343">training &amp; evaluation</text></g>
+        </svg>
+        <svg class="narrow" viewBox="0 0 360 520" role="img" aria-labelledby="sys-m">
+          <title id="sys-m">Sources, then the quality engine, then three products, then customers.</title>
+          <path class="wire" d="M180 92V140M180 300V340"/><path class="flow" stroke="#8b8b86" d="M180 92V140M180 300V340"/>
+          <g class="node"><rect x="20" y="20" width="320" height="72"/><text x="38" y="48">Sources</text><text class="sub" x="38" y="70">licensed · native · real economies</text></g>
+          <g class="node core"><rect x="20" y="140" width="320" height="160"/><text x="38" y="168">NOBLESS.AI</text><text class="sub" x="38" y="196">01 rights &amp; provenance</text><text class="sub" x="38" y="218">02 native review</text><text class="sub" x="38" y="240">03 dedup &amp; PII scrub</text><text class="sub" x="38" y="262">04 evaluation gates</text><text class="sub" x="38" y="284">05 versioned release</text></g>
+          <g class="node"><rect x="20" y="340" width="320" height="160"/><text x="38" y="368">Products</text><text class="sub" x="38" y="398">NBL Multilingual · LAB 14</text><text class="sub" x="38" y="422">NBL Failure · LAB 17</text><text class="sub" x="38" y="446">NBL Reality Worlds · LAB 19</text><text class="sub" x="38" y="478">→ AI labs · enterprises · agents</text></g>
+        </svg>
+        <figcaption class="system-legend">
+          <div><b>Rights first</b>Consent, licensing and provenance are recorded before any data is used.</div>
+          <div><b>Native review</b>People who speak the language check what machines cannot.</div>
+          <div><b>Proof before release</b>Every release ships with its evaluation and version.</div>
+        </figcaption>
+      </figure>
+
       <div class="platform">
-        <a class="tile rv" href="https://nobless-ai.pages.dev/multilingual" style="--c:var(--amber)">
+        <a class="tile c-amber rv" href="https://nobless-ai.pages.dev/multilingual">
           <span class="eyebrow top"><span>NBL-01</span><b>LAB 14</b></span>
           <h3>NBL Multilingual</h3>
           <p>Speech and text for the languages most models still fail on: Darija, Arabic dialects, Tachelhit and African languages.</p>
+          <ul><li>speech</li><li>text</li><li>code-switching</li></ul>
           <span class="go">Explore →</span>
           <canvas data-mode="wave" aria-hidden="true"></canvas>
         </a>
-        <a class="tile rv" href="https://nobless-ai.pages.dev/failure" style="--c:var(--red)">
+        <a class="tile c-red rv" href="https://nobless-ai.pages.dev/failure">
           <span class="eyebrow top"><span>NBL-02</span><b>LAB 17</b></span>
           <h3>NBL Failure</h3>
-          <p>Where models break, and how to fix them. Real model failures paired with verified corrections for SFT, DPO and reward modeling.</p>
+          <p>Where models break, and how to fix them. Real model failures paired with verified corrections.</p>
+          <ul><li>SFT</li><li>DPO</li><li>reward modeling</li></ul>
           <span class="go">Explore →</span>
           <canvas data-mode="branch" aria-hidden="true"></canvas>
         </a>
-        <a class="tile rv" href="https://nobless-ai.pages.dev/worlds" style="--c:var(--green)">
+        <a class="tile c-green rv" href="https://nobless-ai.pages.dev/worlds">
           <span class="eyebrow top"><span>NBL-03</span><b>LAB 19</b></span>
           <h3>NBL Reality Worlds</h3>
-          <p>Executable worlds built on real economies. Agents run a souk stall, negotiate in Darija and every step becomes training data.</p>
+          <p>Executable worlds built on real economies. Agents run a souk stall, negotiate in Darija, and every step becomes training data.</p>
+          <ul><li>environments</li><li>rewards</li><li>trajectories</li></ul>
           <span class="go">Try the live demo →</span>
           <canvas data-mode="grid" aria-hidden="true"></canvas>
         </a>
       </div>
-      <div class="platform-foot rv"><span class="eyebrow">For AI labs · Enterprises · Agent builders</span><a class="btn" href="https://nobless-ai.pages.dev/contact">Request data →</a></div>
+      <div class="platform-foot rv"><span class="eyebrow">For AI labs · Enterprises · Agent builders</span><a class="btn" href="https://nobless-ai.pages.dev/contact">Request data <span class="arr">→</span></a></div>
+    </div>
+  </section>
+
+  <section id="worlds" class="pad">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow rv">Flagship · NBL Reality Worlds</span>
+        <h2 class="h2 rv">A world where agents learn to work.</h2>
+        <p class="lead rv">Agents don't learn work from web text. They learn it by doing. Reality Worlds turns real Moroccan markets into environments with rules, customers and consequences.</p>
+        <ul class="checks rv">
+          <li><span>01</span>Environments built on real economies, starting with the souk.</li>
+          <li><span>02</span>Rewards for outcomes that matter: the deal, the margin, the customer.</li>
+          <li><span>03</span>Every episode exported as a trajectory, reviewed by native speakers.</li>
+        </ul>
+        <div class="cta rv"><a class="btn" href="https://nobless-ai.pages.dev/worlds">Open the demo <span class="arr">→</span></a></div>
+      </div>
+      <div class="console rv" aria-label="Illustrative Reality Worlds episode">
+        <div class="console-top"><span>souk-fes · episode</span><span class="live">running</span></div>
+        <div class="console-body" id="trace" aria-live="off"></div>
+        <div class="console-foot"><span>illustrative episode</span><span>nbl-worlds</span></div>
+      </div>
     </div>
   </section>
 
@@ -222,35 +171,35 @@
     <div class="wrap"><p class="rv">Most AI was trained on a handful of languages. <em>Hundreds of millions of people speak the rest. We start there.</em></p></div>
   </section>
 
+  <section id="research" class="pad">
+    <div class="wrap">
+      <div class="head">
+        <div class="rv"><span class="eyebrow">Research</span><h2 class="h2">Three labs.<br>Three hard problems.</h2></div>
+        <p class="rv">Each lab owns one question frontier models have not solved, and turns the answer into data and products.</p>
+      </div>
+      <div class="labs">
+        <div class="lab c-amber rv"><span class="eyebrow">Languages</span><b>14</b><h3>Low-resource languages</h3><p>Darija, Tachelhit, Arabic dialects and the code-switching people really use.</p></div>
+        <div class="lab c-red rv"><span class="eyebrow">Failures</span><b>17</b><h3>Model failure</h3><p>Hallucinations, broken reasoning and the corrections that fix them.</p></div>
+        <div class="lab c-green rv"><span class="eyebrow">Worlds</span><b>19</b><h3>Agents and decisions</h3><p>Long-horizon decisions in environments built on real economies.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section id="nob-ai" class="teaser">
     <canvas id="orbit" aria-hidden="true"></canvas>
     <div class="in rv">
       <span class="eyebrow">Next from Nobless</span>
       <h2>NOB.ai</h2>
-      <p>Your own AI. In your language.</p>
+      <p class="lead">Your own AI. In your language.</p>
       <span class="badge">Coming soon</span>
-      <div class="cta" style="justify-content:center"><a class="btn ghost" href="https://www.instagram.com/nobless.world/" target="_blank" rel="noopener noreferrer">Follow for the launch</a></div>
-    </div>
-  </section>
-
-  <section id="research" class="pad">
-    <div class="wrap">
-      <div class="head">
-        <div class="rv"><span class="eyebrow">Research</span><h2>Three labs.<br/>Three hard problems.</h2></div>
-        <p class="rv">Each lab owns one question frontier models have not solved, and turns the answer into data and products.</p>
-      </div>
-      <div class="labs">
-        <div class="lab rv"><span class="eyebrow">Languages</span><b>14</b><h3>Low-resource languages</h3><p>Darija, Tachelhit, Arabic dialects and the code-switching people really use.</p></div>
-        <div class="lab rv"><span class="eyebrow">Failures</span><b>17</b><h3>Model failure</h3><p>Hallucinations, broken reasoning and the corrections that fix them.</p></div>
-        <div class="lab rv"><span class="eyebrow">Worlds</span><b>19</b><h3>Agents and decisions</h3><p>Long-horizon decisions in environments built on real economies.</p></div>
-      </div>
+      <div class="cta"><a class="btn ghost" href="https://www.instagram.com/nobless.world/" target="_blank" rel="noopener noreferrer">Follow for the launch</a></div>
     </div>
   </section>
 
   <section id="company" class="pad">
     <div class="wrap">
       <div class="head">
-        <div class="rv"><span class="eyebrow">Company</span><h2>How we build.</h2></div>
+        <div class="rv"><span class="eyebrow">Company</span><h2 class="h2">How we build.</h2></div>
         <p class="rv">NOBLESS is a technology company founded in Morocco. NOBLESS.AI is our first product. NOB.ai is next.</p>
       </div>
       <div class="principles">
@@ -259,13 +208,19 @@
         <div class="rv"><span class="eyebrow">03</span><h3>Rights first</h3><p>Consent, licensing and provenance before any data is used.</p></div>
         <div class="rv"><span class="eyebrow">04</span><h3>Proof over promises</h3><p>We publish what we can measure. Nothing invented.</p></div>
       </div>
+      <div class="trust rv">
+        <div><span class="eyebrow">Security</span><b>Secure by design</b><p>Least privilege, encryption in transit, no third-party trackers on this site.</p></div>
+        <div><span class="eyebrow">Privacy</span><b>Personal data scrubbed</b><p>Identifying details are removed before data leaves review.</p></div>
+        <div><span class="eyebrow">Provenance</span><b>Every record traced</b><p>Source, licence and reviewer recorded for each release.</p></div>
+        <div><span class="eyebrow">Disclosure</span><b>Report a flaw</b><p>Found a vulnerability? <a href="/security">Read our security policy →</a></p></div>
+      </div>
     </div>
   </section>
 
-  <section class="pad" style="padding-top:110px">
+  <section class="pad">
     <div class="wrap">
       <span class="eyebrow">Latest</span>
-      <div class="updates" style="margin-top:28px">
+      <div class="updates">
         <a class="upd rv" href="https://nobless-ai.pages.dev/"><span class="eyebrow">December 2026</span><h3>NOBLESS.AI launches three data products</h3><span class="go">Read →</span></a>
         <a class="upd rv" href="https://nobless-ai.pages.dev/worlds"><span class="eyebrow">December 2026</span><h3>Reality Worlds: the souk demo is live</h3><span class="go">Try it →</span></a>
         <a class="upd rv" href="#nob-ai"><span class="eyebrow">Coming</span><h3>NOB.ai, a personal AI in your language</h3><span class="go">Learn →</span></a>
@@ -275,103 +230,28 @@
 
   <section id="contact" class="contact">
     <div class="wrap">
-      <div class="rv"><span class="eyebrow">Contact</span><h2>Build with Nobless.</h2><p style="color:#a8a8a4;font-weight:300;font-size:18px;margin:18px 0 0">Data, partnerships and press.</p></div>
-      <div class="cta rv" style="margin-top:0"><a class="btn" href="https://nobless-ai.pages.dev/contact">Contact us →</a><a class="btn ghost" href="https://www.instagram.com/nobless.world/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+      <div class="rv"><span class="eyebrow">Contact</span><h2 class="h2">Build with Nobless.</h2><p class="lead">Data, partnerships and press.</p></div>
+      <div class="cta rv"><a class="btn" href="https://nobless-ai.pages.dev/contact">Contact us <span class="arr">→</span></a><a class="btn ghost" href="https://www.instagram.com/nobless.world/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
     </div>
   </section>
 </main>
 
-<footer>
+<footer class="site-footer">
   <div class="wrap">
     <div class="ft">
       <div>
-        <a class="brand" href="/"><svg width="34" height="34" aria-hidden="true"><use href="#logo"/></svg><span class="wordmark">Nobless</span></a>
-        <p style="color:var(--mute);font-weight:300;margin:18px 0 0">Technology that moves us forward.</p>
+        <a class="brand" href="/" aria-label="NOBLESS home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><svg class="word" viewBox="-4 -4 750 108" aria-hidden="true"><use href="#wm"/></svg></a>
+        <p class="tag">Technology that moves us forward.</p>
       </div>
       <div class="cols">
-        <div><span class="eyebrow">Products</span><a href="https://nobless-ai.pages.dev/">NOBLESS.AI</a><a href="#nob-ai">NOB.ai · soon</a></div>
-        <div><span class="eyebrow">Company</span><a href="#company">About</a><a href="#research">Research</a><a href="#contact">Contact</a></div>
+        <div><span class="eyebrow">Products</span><a href="https://nobless-ai.pages.dev/">NOBLESS.AI</a><a href="https://nobless-ai.pages.dev/worlds">Reality Worlds</a><a href="#nob-ai">NOB.ai · soon</a></div>
+        <div><span class="eyebrow">Company</span><a href="#company">About</a><a href="#research">Research</a><a href="/security">Security</a><a href="#contact">Contact</a></div>
         <div><span class="eyebrow">Follow</span><a href="https://www.instagram.com/nobless.world/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://huggingface.co/nobless-ai" target="_blank" rel="noopener noreferrer">Hugging Face</a></div>
       </div>
     </div>
-    <div class="legal eyebrow"><span>© 2026 Nobless</span><span>Morocco</span></div>
+    <div class="bigword" aria-hidden="true"><svg viewBox="-4 -4 750 108"><use href="#wm"/></svg></div>
+    <div class="legal eyebrow"><span>© <span id="yr">2026</span> Nobless</span><span><a href="/security">Security</a> · Morocco</span></div>
   </div>
 </footer>
-
-<script>
-  const header = document.getElementById("top");
-  const onScroll = () => header.classList.toggle("solid", scrollY > 40);
-  addEventListener("scroll", onScroll, { passive: true }); onScroll();
-
-  const revealer = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); revealer.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
-  document.querySelectorAll(".rv").forEach((el) => revealer.observe(el));
-
-  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // Sets up a canvas sized to its box and runs draw(ctx, width, height, time) every frame while visible.
-  function animate(canvas, draw) {
-    if (!canvas || !canvas.getContext) return;
-    const ctx = canvas.getContext("2d");
-    let width = 0, height = 0, visible = true;
-    const resize = () => {
-      const ratio = Math.min(devicePixelRatio || 1, 2);
-      width = canvas.clientWidth; height = canvas.clientHeight;
-      canvas.width = width * ratio; canvas.height = height * ratio; ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    };
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvas);
-    const loop = (time) => { if (visible) draw(ctx, width, height, time / 1000); if (!reduceMotion) requestAnimationFrame(loop); };
-    resize(); addEventListener("resize", resize); requestAnimationFrame(loop);
-  }
-
-  // Hero: a dotted globe turning slowly, with links between cities.
-  const globePoints = [];
-  for (let i = 0; i < 900; i++) { const y = 1 - (i / 899) * 2, r = Math.sqrt(1 - y * y), phi = i * 2.399963; globePoints.push([Math.cos(phi) * r, y, Math.sin(phi) * r]); }
-  const cities = [[34, -6.8], [33.6, -7.6], [31.6, -8], [30.4, -9.6], [48.9, 2.35], [25.2, 55.3], [24.7, 46.7], [30, 31.2], [6.5, 3.4], [-1.3, 36.8], [14.7, -17.4], [51.5, -0.1], [40.7, -74]];
-  const toXYZ = ([lat, lon]) => { const a = lat * Math.PI / 180, b = lon * Math.PI / 180; return [Math.cos(a) * Math.sin(b), Math.sin(a), Math.cos(a) * Math.cos(b)]; };
-  animate(document.getElementById("globe"), (ctx, w, h, t) => {
-    ctx.clearRect(0, 0, w, h);
-    const R = Math.min(w, h) * 0.42, cx = w > 900 ? w * 0.68 : w * 0.5, cy = h * 0.52, rot = t * 0.08 + 1.4, tilt = -0.35;
-    const project = ([x, y, z]) => { const x1 = x * Math.cos(rot) + z * Math.sin(rot), z1 = -x * Math.sin(rot) + z * Math.cos(rot); const y2 = y * Math.cos(tilt) - z1 * Math.sin(tilt), z2 = y * Math.sin(tilt) + z1 * Math.cos(tilt); return [cx + x1 * R, cy - y2 * R, z2]; };
-    for (const p of globePoints) { const [x, y, z] = project(p); if (z < -0.1) continue; ctx.fillStyle = `rgba(255,255,255,${0.08 + z * 0.35})`; ctx.fillRect(x, y, 1.4, 1.4); }
-    const pts = cities.map((c) => project(toXYZ(c)));
-    const hub = pts[0];
-    pts.forEach(([x, y, z], i) => {
-      if (z < 0) return;
-      if (i > 0 && hub[2] > 0) { ctx.strokeStyle = `rgba(54,211,153,${0.12 + z * 0.25})`; ctx.beginPath(); ctx.moveTo(hub[0], hub[1]); ctx.quadraticCurveTo((hub[0] + x) / 2, Math.min(hub[1], y) - 40, x, y); ctx.stroke(); }
-      ctx.fillStyle = i === 0 ? "#36d399" : "rgba(255,255,255,.85)"; ctx.beginPath(); ctx.arc(x, y, i === 0 ? 3.2 : 2, 0, 7); ctx.fill();
-    });
-  });
-
-  // Product tiles: small live visuals in each product's colour.
-  document.querySelectorAll(".tile canvas").forEach((canvas) => {
-    const mode = canvas.dataset.mode, color = getComputedStyle(canvas.parentElement).getPropertyValue("--c").trim() || "#fff";
-    const probe = document.createElement("span"); probe.style.color = color; document.body.appendChild(probe);
-    const rgb = (getComputedStyle(probe).color.match(/\d+/g) || [255, 255, 255]).slice(0, 3).join(","); probe.remove();
-    const shade = (alpha) => `rgba(${rgb},${alpha})`;
-    const strong = shade(0.85), soft = shade(0.18);
-    const cells = new Map();
-    animate(canvas, (ctx, w, h, t) => {
-      ctx.clearRect(0, 0, w, h);
-      if (mode === "wave") {
-        for (let k = 0; k < 4; k++) { ctx.strokeStyle = k === 0 ? strong : soft; ctx.beginPath(); for (let x = 0; x <= w; x += 4) { const y = h * 0.55 + Math.sin(x * 0.02 + t * (1.4 + k * 0.3) + k) * (18 + k * 9) * Math.sin(x / w * Math.PI); x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); }
-      } else if (mode === "branch") {
-        const draw = (x, y, len, ang, depth) => { if (depth === 0) return; const x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len; ctx.strokeStyle = depth > 3 ? soft : strong; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x2, y2); ctx.stroke(); const sway = Math.sin(t * 0.8 + depth) * 0.12; draw(x2, y2, len * 0.72, ang - 0.45 + sway, depth - 1); draw(x2, y2, len * 0.72, ang + 0.45 + sway, depth - 1); };
-        draw(w / 2, h, h * 0.32, -Math.PI / 2, 7);
-      } else {
-        const size = 26, cols = Math.ceil(w / size), rows = Math.ceil(h / size);
-        if (!reduceMotion && Math.random() < 0.35) cells.set(Math.floor(Math.random() * cols * rows), 1);
-        for (let i = 0; i < cols * rows; i++) { const x = (i % cols) * size, y = Math.floor(i / cols) * size; ctx.strokeStyle = "rgba(255,255,255,.05)"; ctx.strokeRect(x + .5, y + .5, size, size); const v = cells.get(i); if (v > 0.02) { ctx.fillStyle = shade(v * 0.6); ctx.fillRect(x + 4, y + 4, size - 8, size - 8); cells.set(i, v * 0.96); } }
-      }
-    });
-  });
-
-  // NOB.ai teaser: rings breathing around a point of light.
-  animate(document.getElementById("orbit"), (ctx, w, h, t) => {
-    ctx.clearRect(0, 0, w, h);
-    const cx = w / 2, cy = h / 2, base = Math.min(w, h) * 0.18;
-    const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, base * 2.2); glow.addColorStop(0, "rgba(255,255,255,.14)"); glow.addColorStop(1, "rgba(255,255,255,0)"); ctx.fillStyle = glow; ctx.fillRect(0, 0, w, h);
-    for (let k = 0; k < 6; k++) { const r = base + k * base * 0.38 + Math.sin(t * 0.9 + k) * 6; ctx.strokeStyle = `rgba(255,255,255,${0.16 - k * 0.022})`; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke(); const a = t * (0.25 + k * 0.05) + k; ctx.fillStyle = "rgba(255,255,255,.7)"; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 1.8, 0, 7); ctx.fill(); }
-  });
-</script>
 </body>
 </html>

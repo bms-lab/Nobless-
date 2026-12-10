@@ -1,0 +1,5 @@
+Contact: https://nobless-ai.pages.dev/contact
+Expires: 2027-12-31T23:00:00.000Z
+Preferred-Languages: en, fr, ar
+Canonical: https://nobless.world/.well-known/security.txt
+Policy: https://nobless.world/security

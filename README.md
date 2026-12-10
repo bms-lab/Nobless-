@@ -31,7 +31,7 @@ Build responsible intelligence infrastructure and personal AI technology that ma
 
 ## Repository
 
-This repository contains the public corporate website (static, deployed on Vercel). Product research, internal infrastructure and proprietary engineering are maintained separately.
+This repository contains the public corporate website (static, deployed on Cloudflare Pages). Product research, internal infrastructure and proprietary engineering are maintained separately.
 
 Product descriptions communicate our direction; they do not imply that every planned capability has been released.
 

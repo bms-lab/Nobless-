@@ -4,3 +4,5 @@
 /fr/* / 301
 /ar / 301
 /ar/* / 301
+/security.html /security 301
+/index.html / 301
