@@ -68,7 +68,7 @@
     resize(); draw();
     addEventListener('resize', function () { resize(); if (still) draw(); });
     canvas.parentElement.addEventListener('pointermove', function (e) { var r = canvas.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
-    new IntersectionObserver(function (e) { var v = e[0].isIntersecting; if (v && !running) { running = true; draw(); } else running = v; }).observe(canvas);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { var v = e[0].isIntersecting; if (v && !running) { running = true; draw(); } else running = v; }).observe(canvas);
   }
 
   /* Terminal: types an illustrative Reality Worlds episode when visible */
@@ -102,6 +102,6 @@
       };
       step();
     };
-    new IntersectionObserver(function (e, obs) { if (e[0].isIntersecting && !started) { started = true; obs.disconnect(); play(); } }, { threshold: 0.35 }).observe(term);
+    if (!('IntersectionObserver' in window)) { started = true; play(); } else new IntersectionObserver(function (e, obs) { if (e[0].isIntersecting && !started) { started = true; obs.disconnect(); play(); } }, { threshold: 0.35 }).observe(term);
   }
 })();

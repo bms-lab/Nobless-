@@ -31,7 +31,7 @@
         current = next;
       }, 6000);
     }
-    new IntersectionObserver(function (e) { heroVisible = e[0].isIntersecting; if (!heroVisible) clips[current].pause(); else playVideo(clips[current]); }).observe(reel);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { heroVisible = e[0].isIntersecting; if (!heroVisible) clips[current].pause(); else playVideo(clips[current]); }).observe(reel);
   }
 
   /* Progress of a tall pinned section: 0 at its top, 1 when its bottom reaches the viewport bottom */
@@ -91,7 +91,7 @@
   onScroll();
 
   /* Pause the pinned chapter film when the section is off screen */
-  if (chap) new IntersectionObserver(function (e) { if (!e[0].isIntersecting && chapVideos[chapCurrent]) chapVideos[chapCurrent].pause(); else playVideo(chapVideos[chapCurrent]); }).observe(chap);
+  if (chap && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { if (!e[0].isIntersecting && chapVideos[chapCurrent]) chapVideos[chapCurrent].pause(); else playVideo(chapVideos[chapCurrent]); }).observe(chap);
 
   /* All other B&W films: load and play only while visible */
   var films = document.querySelectorAll('video[data-film]');
