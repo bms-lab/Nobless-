@@ -26,12 +26,15 @@
 .chap-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s var(--ease)}
 .chap-bg video.on{opacity:1}
 .chap-veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.55) 55%,rgba(0,0,0,.25)),linear-gradient(0deg,rgba(0,0,0,.85),transparent 45%)}
-.chap-c{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:72px;padding-bottom:36px}
-.chap-steps{position:relative;height:clamp(360px,52vh,540px);margin-top:16px}
-.chap-steps article{position:absolute;inset:0;opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease);pointer-events:none}
+.chap-c{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:84px;padding-bottom:28px}
+.chap .eyebrow{margin-bottom:auto}
+.chap-dots{margin-top:auto}
+.chap-steps{display:grid;margin-top:16px;margin-bottom:28px}
+.chap-steps article{grid-area:1/1;opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease);pointer-events:none}
 .chap-steps article.on{opacity:1;transform:none}
-.chap-steps h3{font-size:clamp(40px,6.4vw,104px);line-height:.95;letter-spacing:-.055em;font-weight:500;max-width:13ch;margin-top:16px}
-.chap-p{font-size:clamp(17px,1.6vw,22px);line-height:1.5;color:#d2d2cf;max-width:34ch;margin-top:22px}
+.chap-steps h3{font-size:clamp(36px,min(6.4vw,9vh),104px);line-height:.95;letter-spacing:-.055em;font-weight:500;max-width:13ch;margin-top:16px}
+.chap-p{font-size:clamp(16px,1.6vw,22px);line-height:1.5;color:#d2d2cf;max-width:34ch;margin-top:18px}
+.chap .spot-title{font-size:clamp(56px,min(10vw,16vh),160px)}
 .chap-cta{margin-top:8px}
 .chap-dots{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:auto}
 .chap-dots li{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8d8d8a;display:grid;gap:10px;transition:color .4s}
@@ -73,7 +76,6 @@
   .mani,.chap{height:auto}
   .mani-pin,.chap-pin{position:relative;height:auto;padding:110px 0}
   .mani-t .wd{opacity:1}
-  .chap-steps{height:auto}
   .chap-steps article{position:static;opacity:1;transform:none;padding:26px 0;border-top:1px solid var(--lw)}
   .chap-dots{display:none}
   .chap-bg video:not(:first-child){display:none}
