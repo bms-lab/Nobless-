@@ -15,6 +15,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/home.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"NOBLESS","foundingDate":"2023","foundingLocation":"Morocco","slogan":"Intelligence for everyone.","logo":"/brand/mark-512.png","sameAs":["https://www.instagram.com/nobless.world/"]}</script>
 </head>
 <body>
@@ -38,7 +39,13 @@
 <main id="main">
 
 <section class="hero dark" id="top">
-  <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="/assets/hero-poster.jpg" aria-hidden="true"><source src="/assets/hero.mp4" type="video/mp4"></video>
+  <div class="reel" id="heroReel" aria-hidden="true">
+    <video class="on" muted loop playsinline preload="auto" poster="/assets/film/hassan.jpg"><source src="/assets/film/hassan.mp4" type="video/mp4"></video>
+    <video muted loop playsinline preload="none" poster="/assets/film/souk.jpg"><source src="/assets/film/souk.mp4" type="video/mp4"></video>
+    <video muted loop playsinline preload="none" poster="/assets/film/atlas.jpg"><source src="/assets/film/atlas.mp4" type="video/mp4"></video>
+    <video muted loop playsinline preload="none" poster="/assets/film/marrakech.jpg"><source src="/assets/film/marrakech.mp4" type="video/mp4"></video>
+  </div>
+  <div class="hero-veil"></div>
   <div class="wrap">
     <p class="mono rv">NOBLESS · Est. 2023 · Morocco</p>
     <h1 class="rv d1">Intelligence for everyone.</h1>
@@ -65,32 +72,35 @@
   </div>
 </div>
 
-<section class="spot dark" id="nobless-ai" aria-labelledby="spot-title">
-  <div class="wrap">
-    <div class="eyebrow"><span class="mono">Introducing</span><span class="mono">Our first product</span></div>
-    <a class="spot-film rv" href="https://nobless-ai.pages.dev/" rel="noopener" aria-label="Open NOBLESS.AI">
-      <video autoplay muted loop playsinline preload="metadata" poster="/assets/nbl-reality-worlds.jpg" aria-hidden="true"><source src="/assets/nbl-reality-worlds.mp4" type="video/mp4"></video>
-    </a>
-    <div class="spot-row">
-      <div class="rv">
-        <h2 class="spot-title" id="spot-title">NOBLESS.AI</h2>
-        <p class="spot-tag">Where AI learns to work.</p>
+<section class="chap dark" id="nobless-ai" aria-labelledby="spot-title">
+  <div class="chap-pin">
+    <div class="chap-bg" aria-hidden="true">
+      <video class="on" muted loop playsinline preload="metadata" poster="/assets/film/souk.jpg"><source src="/assets/film/souk.mp4" type="video/mp4"></video>
+      <video muted loop playsinline preload="none" poster="/assets/film/mic.jpg"><source src="/assets/film/mic.mp4" type="video/mp4"></video>
+      <video muted loop playsinline preload="none" poster="/assets/film/code.jpg"><source src="/assets/film/code.mp4" type="video/mp4"></video>
+      <video muted loop playsinline preload="none" poster="/assets/film/robot.jpg"><source src="/assets/film/robot.mp4" type="video/mp4"></video>
+    </div>
+    <div class="chap-veil"></div>
+    <div class="wrap chap-c">
+      <div class="eyebrow"><span class="mono">Introducing · Our first product</span><span class="mono chap-n">01 / 04</span></div>
+      <div class="chap-steps">
+        <article class="on"><h2 class="spot-title" id="spot-title">NOBLESS.AI</h2><p class="spot-tag">Where AI learns to work.</p><p class="chap-p">The data platform built on our three labs — for AI labs, enterprises and agent builders.</p></article>
+        <article><span class="mono">LAB 14 · NBL Multilingual</span><h3>The languages AI has never learned.</h3><p class="chap-p">Darija in Arabic and Latin script, Arabic dialects, Tachelhit and code-switching — recorded with consent, checked by native speakers.</p></article>
+        <article><span class="mono">LAB 17 · NBL Failure · XRAY</span><h3>Where every model breaks.</h3><p class="chap-p">XRAY finds the decisions models get wrong, anywhere in the world, and turns each verified correction into training data.</p></article>
+        <article><span class="mono">LAB 19 · NBL Reality Worlds</span><h3>Worlds where agents learn to work.</h3><p class="chap-p">Executable economies, starting with the souk. Agents act, earn rewards, and every step becomes a trajectory.</p></article>
       </div>
-      <div class="rv d1">
-        <p class="body-l">The data platform built on our three labs. Multilingual data, failure corrections and executable worlds for AI labs, enterprises and agent builders.</p>
-        <div class="row mt40">
-          <a class="btn btn-w" href="https://nobless-ai.pages.dev/" rel="noopener">Try NOBLESS.AI <span class="arr">↗</span></a>
-          <a class="btn btn-o" href="#products">See the products <span class="arr">→</span></a>
-        </div>
-      </div>
+      <div class="row chap-cta"><a class="btn btn-w" href="https://nobless-ai.pages.dev/" rel="noopener">Enter NOBLESS.AI <span class="arr">↗</span></a><a class="btn btn-o" href="#products">See the products <span class="arr">→</span></a></div>
+      <ol class="chap-dots" aria-hidden="true"><li class="on"><i></i>NOBLESS.AI</li><li><i></i>Multilingual</li><li><i></i>Failure</li><li><i></i>Reality Worlds</li></ol>
     </div>
   </div>
 </section>
 
-<section class="sec statement">
-  <div class="wrap">
-    <div class="eyebrow"><span class="mono">Mission</span><span class="mono">01</span></div>
-    <p class="big rv">Today's AI understands a few languages and a few economies. <span>We are building intelligence that works for every person, in the language they speak and the market they live in.</span></p>
+<section class="mani dark" id="mission" aria-label="Mission">
+  <div class="mani-pin">
+    <div class="wrap">
+      <div class="eyebrow"><span class="mono">Mission</span><span class="mono">01</span></div>
+      <p class="mani-t" id="maniText">Today's AI understands a few languages and a few economies. Billions of people speak, trade and decide in ways it has never seen. We are building intelligence that works for every person, in the language they speak and the market they live in.</p>
+    </div>
   </div>
 </section>
 
@@ -105,6 +115,7 @@
       </div>
       <div>
         <article class="lab rv">
+          <div class="lab-film film"><video muted loop playsinline preload="none" poster="/assets/film/mic.jpg" data-film aria-hidden="true"><source src="/assets/film/mic.mp4" type="video/mp4"></video></div>
           <div class="num">14</div>
           <p class="mono">LAB 14 · Multilingual</p>
           <h3 class="h3">Languages AI has never learned.</h3>
@@ -112,6 +123,7 @@
           <p class="q">Q — How does a model learn a language that barely exists in written data?</p>
         </article>
         <article class="lab rv">
+          <div class="lab-film film"><video muted loop playsinline preload="none" poster="/assets/film/code.jpg" data-film aria-hidden="true"><source src="/assets/film/code.mp4" type="video/mp4"></video></div>
           <div class="num">17</div>
           <p class="mono">LAB 17 · Failure</p>
           <h3 class="h3">Where models break.</h3>
@@ -119,6 +131,7 @@
           <p class="q">Q — Can every failure become the data that fixes it?</p>
         </article>
         <article class="lab rv">
+          <div class="lab-film film"><video muted loop playsinline preload="none" poster="/assets/film/souk.jpg" data-film aria-hidden="true"><source src="/assets/film/souk.mp4" type="video/mp4"></video></div>
           <div class="num">19</div>
           <p class="mono">LAB 19 · Reality Worlds</p>
           <h3 class="h3">Agents that learn real work.</h3>
@@ -159,26 +172,37 @@
     <div class="nbl-head rv"><span class="mono">NOBLESS.AI · Three products</span><a class="more" href="https://nobless-ai.pages.dev/" rel="noopener">Visit NOBLESS.AI <span>↗</span></a></div>
     <div class="nbl-grid">
       <a class="nbl-card rv" href="https://nobless-ai.pages.dev/" rel="noopener">
-        <video autoplay muted loop playsinline preload="metadata" poster="/assets/nbl-multilingual.jpg" aria-label="NBL Multilingual animation"><source src="/assets/nbl-multilingual.mp4" type="video/mp4"></video>
+        <div class="film"><video muted loop playsinline preload="none" poster="/assets/film/mic.jpg" data-film aria-hidden="true"><source src="/assets/film/mic.mp4" type="video/mp4"></video></div>
         <div class="nbl-body"><span class="mono">LAB 14 · NBL-01</span><h3>NBL Multilingual</h3><p>Speech and text data for Darija, Arabic dialects, Tachelhit and African languages, checked by native speakers.</p><span class="more">Explore on NOBLESS.AI <span>↗</span></span></div>
       </a>
       <a class="nbl-card rv d1" href="https://nobless-ai.pages.dev/" rel="noopener">
-        <video autoplay muted loop playsinline preload="metadata" poster="/assets/nbl-failure.jpg" aria-label="NBL Failure Intelligence animation"><source src="/assets/nbl-failure.mp4" type="video/mp4"></video>
+        <div class="film"><video muted loop playsinline preload="none" poster="/assets/film/code.jpg" data-film aria-hidden="true"><source src="/assets/film/code.mp4" type="video/mp4"></video></div>
         <div class="nbl-body"><span class="mono">LAB 17 · NBL-02</span><h3>NBL Failure Intelligence</h3><p>Real model failures paired with verified corrections, ready for SFT, DPO and reward modeling.</p><span class="more">Explore on NOBLESS.AI <span>↗</span></span></div>
       </a>
       <a class="nbl-card rv d2" href="https://nobless-ai.pages.dev/" rel="noopener">
-        <video autoplay muted loop playsinline preload="metadata" poster="/assets/nbl-reality-worlds.jpg" aria-label="NBL Reality Worlds animation"><source src="/assets/nbl-reality-worlds.mp4" type="video/mp4"></video>
+        <div class="film"><video muted loop playsinline preload="none" poster="/assets/film/souk.jpg" data-film aria-hidden="true"><source src="/assets/film/souk.mp4" type="video/mp4"></video></div>
         <div class="nbl-body"><span class="mono">LAB 19 · NBL-03</span><h3>NBL Reality Worlds</h3><p>Executable worlds built on real economies. Agents act, earn rewards, and every step becomes a trajectory.</p><span class="more">Explore on NOBLESS.AI <span>↗</span></span></div>
       </a>
     </div>
-    <div class="soon rv">
-      <div><span class="mono">Coming soon</span><h3>NOB.ai</h3><p>Your own AI. In your language.</p></div>
-      <a class="btn btn-ok" href="https://www.instagram.com/nobless.world/" rel="noopener">Follow for the launch <span class="arr">→</span></a>
-    </div>
+    
   </div>
 </section>
 
-<section class="sec dark">
+<section class="nob dark" id="nob-ai" aria-labelledby="nob-title">
+  <div class="film nob-bg"><video muted loop playsinline preload="none" poster="/assets/film/cafe.jpg" data-film aria-hidden="true"><source src="/assets/film/cafe.mp4" type="video/mp4"></video></div>
+  <div class="nob-veil"></div>
+  <div class="wrap nob-c">
+    <div class="eyebrow"><span class="mono">Coming soon · Our second product</span><span class="mono">NOB.ai</span></div>
+    <h2 class="nob-title" id="nob-title"><span class="nob-l">NOB.ai</span></h2>
+    <p class="nob-tag rv">Your own AI. <span>In your language.</span></p>
+    <ul class="nob-langs rv d1" aria-label="Languages NOB.ai is being designed for"><li>الدارجة</li><li>ⵜⴰⵎⴰⵣⵉⵖⵜ</li><li>العربية</li><li>Français</li><li>English</li></ul>
+    <p class="body-l rv d2">We are building NOB.ai to be the first personal AI from Morocco: one assistant that understands how you really speak, remembers what you allow it to, and works in your culture — not around it.</p>
+    <div class="row mt40 rv d3"><a class="btn btn-w" href="https://www.instagram.com/nobless.world/" rel="noopener">Follow the launch <span class="arr">↗</span></a></div>
+  </div>
+</section>
+
+<section class="sec dark bleed flag">
+  <div class="film flag-bg"><video muted loop playsinline preload="none" poster="/assets/film/market.jpg" data-film aria-hidden="true"><source src="/assets/film/market.mp4" type="video/mp4"></video></div>
   <div class="wrap">
     <div class="eyebrow"><span class="mono">Flagship · NBL Reality Worlds</span><span class="mono">04</span></div>
     <div class="split">
@@ -218,7 +242,8 @@
   </div>
 </section>
 
-<section class="sec dark" id="company">
+<section class="sec dark bleed" id="company">
+  <div class="film bleed-bg"><video muted loop playsinline preload="none" poster="/assets/film/atlas.jpg" data-film aria-hidden="true"><source src="/assets/film/atlas.mp4" type="video/mp4"></video></div><div class="bleed-veil"></div>
   <div class="wrap">
     <div class="eyebrow"><span class="mono">Company</span><span class="mono">06</span></div>
     <div class="split">
@@ -243,7 +268,8 @@
   </div>
 </section>
 
-<section class="sec dark cta">
+<section class="sec dark cta bleed">
+  <div class="film bleed-bg"><video muted loop playsinline preload="none" poster="/assets/film/hassan.jpg" data-film aria-hidden="true"><source src="/assets/film/hassan.mp4" type="video/mp4"></video></div><div class="bleed-veil"></div>
   <div class="wrap">
     <div class="eyebrow"><span class="mono">Contact</span><span class="mono">08</span></div>
     <h2 class="rv">Build the future with us.</h2>
@@ -272,7 +298,9 @@
       <span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/security">Security</a></span>
     </div>
   </div>
+  <div class="wrap"><p class="credit">Footage: Pexels (Pexels License), for illustration. People shown are not customers or data subjects.</p></div>
 </footer>
 <script src="/main.js" defer></script>
+<script src="/home.js" defer></script>
 </body>
 </html>
