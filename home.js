@@ -54,6 +54,7 @@
   var chapDots = chap ? chap.querySelectorAll('.chap-dots li') : [];
   var chapCounter = chap ? chap.querySelector('.chap-n') : null;
   var chapCurrent = -1;
+  var chapVisible = false;
   function showChapter(index) {
     if (index === chapCurrent) return;
     if (chapVideos[chapCurrent]) chapVideos[chapCurrent].pause();
@@ -62,7 +63,7 @@
       Array.prototype.forEach.call(group, function (el, k) { el.classList.toggle('on', k === index); });
     });
     if (chapCounter) chapCounter.textContent = '0' + (index + 1) + ' / 0' + chapSteps.length;
-    playVideo(chapVideos[index]);
+    if (chapVisible) playVideo(chapVideos[index]);
   }
 
   /* NOB.ai: the name fills with light as it scrolls into view */
@@ -91,7 +92,7 @@
   onScroll();
 
   /* Pause the pinned chapter film when the section is off screen */
-  if (chap && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { if (!e[0].isIntersecting && chapVideos[chapCurrent]) chapVideos[chapCurrent].pause(); else playVideo(chapVideos[chapCurrent]); }).observe(chap);
+  if (chap && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { chapVisible = e[0].isIntersecting; if (!chapVisible && chapVideos[chapCurrent]) chapVideos[chapCurrent].pause(); else if (chapVisible) playVideo(chapVideos[chapCurrent]); }).observe(chap);
 
   /* All other B&W films: load and play only while visible */
   var films = document.querySelectorAll('video[data-film]');

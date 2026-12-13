@@ -9,7 +9,7 @@
 .reel video.on{opacity:.75;transform:scale(1)}
 .hero-veil{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.2) 40%,rgba(0,0,0,.9)),linear-gradient(90deg,rgba(0,0,0,.6),transparent 70%)}
 .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
-.hero h1 .w>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
+.hero h1 .w>span{display:inline-block;transform:translateY(105%);transition:transform .8s var(--ease)}
 .hero.ready h1 .w>span{transform:none}
 
 /* Manifesto: words light up while the section is pinned */
