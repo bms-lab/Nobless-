@@ -1,10 +1,9 @@
 (function () {
-  var nav = document.getElementById('nav'), btn = document.getElementById('menu'), yr = document.getElementById('yr');
+  var nav = document.getElementById('nav'), btn = document.getElementById('menu');
   function toggle(open) { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('lock', open); }
   btn.addEventListener('click', function () { toggle(!nav.classList.contains('open')); });
   nav.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', function () { toggle(false); }); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { toggle(false); btn.focus(); } });
-  yr.textContent = new Date().getFullYear();
 
   // Films play only while they are on screen, and never when reduced motion is asked for
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
