@@ -4,119 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Research — NOBLESS</title>
-<meta name="description" content="NOBLESS research: LAB 14 Multilingual, LAB 17 Failure and LAB 19 Reality Worlds.">
-<meta name="theme-color" content="#000000">
+<meta name="description" content="Three open problems: languages AI has not learned, mistakes it does not see, and decisions it cannot follow.">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="Research — NOBLESS">
+<meta property="og:description" content="Three open problems: languages AI has not learned, mistakes it does not see, and decisions it cannot follow.">
+<meta property="og:type" content="website">
 <meta property="og:image" content="/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/styles.css">
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav" id="nav">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="NOBLESS home"><img class="mk" src="/brand/mark.svg" alt="" width="28" height="28"><img class="wm" src="/brand/wordmark.svg" alt="NOBLESS" height="13"></a>
-    <nav class="links" aria-label="Primary">
-      <a href="https://nobless-ai.pages.dev/">NOBLESS.AI</a>
-      <a href="/#nob-ai">NOB.ai</a>
-      <a href="/research" aria-current="page">Research</a>
-      <a href="/company">Company</a>
-      <a href="/security">Security</a>
-    </nav>
-    <a class="nav-cta" href="https://nobless-ai.pages.dev/" rel="noopener">Try NOBLESS.AI ↗</a>
-    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
-  </div>
-</header>
-
+<header class="nav" id="nav"><div class="w">
+  <a class="brand" href="/" aria-label="NOBLESS home"><img src="/brand/mark-inverse.svg" alt="" width="28" height="28"><img src="/brand/wordmark-black.svg" alt="NOBLESS" width="93" height="13"></a>
+  <nav id="links" aria-label="Primary"><a href="/products">Products</a><a href="/research" aria-current=page>Research</a><a href="/safety">Safety</a><a href="/news">News</a><a href="/company">Company</a></nav>
+  <a class="try" href="https://nobless-ai.pages.dev/" rel="noopener">Try NOBLESS.AI</a>
+  <button id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+</div></header>
 <main id="main">
-<section class="hero page-hero dark">
-  <canvas id="field" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <p class="mono rv">Research</p>
-    <h1 class="rv d1">Three labs. Three open problems.</h1>
-    <p class="sub rv d2">Each lab owns one question that frontier AI has not answered.</p>
-  </div>
-</section>
 
-<section class="sec" id="lab-14">
-  <div class="wrap">
-    <div class="eyebrow"><span class="mono">LAB 14 · Multilingual</span><span class="mono">NBL Multilingual</span></div>
-    <div class="split">
-      <h2 class="h2 rv">Languages AI has never learned.</h2>
-      <p class="body-l rv d1">Most speech and text models were trained on a handful of languages. Hundreds of millions of people speak the rest, and switch between them in the same sentence.</p>
-    </div>
-    <div class="grid4 mt40">
-      <div class="rv"><span class="mono">Question</span><h3>Scarce languages</h3><p>How does a model learn a language that barely exists in written data?</p></div>
-      <div class="rv d1"><span class="mono">Scope</span><h3>Where we start</h3><p>Moroccan Darija in Arabic and Latin script, Arabic dialects, Tachelhit, African languages.</p></div>
-      <div class="rv d2"><span class="mono">Method</span><h3>Native review</h3><p>Licensed sources and consenting speakers, checked by people who speak the language.</p></div>
-      <div class="rv d3"><span class="mono">Output</span><h3>Speech &amp; text</h3><p>Datasets released through NOBLESS.AI as NBL Multilingual.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec dark" id="lab-17">
-  <div class="wrap">
-    <div class="eyebrow"><span class="mono">LAB 17 · Failure</span><span class="mono">NBL Failure Intelligence</span></div>
-    <div class="split">
-      <h2 class="h2 rv">Where models break, and how to fix them.</h2>
-      <p class="body-l rv d1">A model's failures are the most precise map of what it still has to learn. We collect them, explain them and pair each one with a verified correction.</p>
-    </div>
-    <div class="grid4 mt40">
-      <div class="rv"><span class="mono">Question</span><h3>Learning from errors</h3><p>Can every failure become the data that fixes it?</p></div>
-      <div class="rv d1"><span class="mono">Scope</span><h3>What we study</h3><p>Hallucinations, broken reasoning and multilingual errors.</p></div>
-      <div class="rv d2"><span class="mono">Method</span><h3>Verified corrections</h3><p>Expert review of each failure and its correction before release.</p></div>
-      <div class="rv d3"><span class="mono">Output</span><h3>Post-training data</h3><p>SFT, DPO and reward-modeling sets as NBL Failure Intelligence.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="lab-19">
-  <div class="wrap">
-    <div class="eyebrow"><span class="mono">LAB 19 · Reality Worlds</span><span class="mono">NBL Reality Worlds</span></div>
-    <div class="split">
-      <h2 class="h2 rv">Agents that learn real work.</h2>
-      <p class="body-l rv d1">Agents will soon run shops, services and supply chains. They should learn in worlds that look like the real economy, with rules, customers and consequences.</p>
-    </div>
-    <div class="grid4 mt40">
-      <div class="rv"><span class="mono">Question</span><h3>Learning by doing</h3><p>How does an agent learn work by doing it, not by reading about it?</p></div>
-      <div class="rv d1"><span class="mono">Scope</span><h3>Real economies</h3><p>Executable environments, starting with the Moroccan souk.</p></div>
-      <div class="rv d2"><span class="mono">Method</span><h3>Causal decisions</h3><p>Long-horizon tasks with rewards for outcomes that matter.</p></div>
-      <div class="rv d3"><span class="mono">Output</span><h3>Worlds &amp; trajectories</h3><p>Environments and reviewed trajectories as NBL Reality Worlds.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec dark cta">
-  <div class="wrap">
-    <div class="eyebrow"><span class="mono">From research to product</span><span class="mono">NOBLESS.AI</span></div>
-    <h2 class="rv">Use our research.</h2>
-    <div class="row rv d1">
-      <a class="btn btn-w" href="https://nobless-ai.pages.dev/" rel="noopener">Explore NOBLESS.AI <span class="arr">↗</span></a>
-      <a class="btn btn-o" href="/company">About NOBLESS <span class="arr">→</span></a>
-    </div>
-  </div>
-</section>
+<section class="w top"><h1>Research</h1><p>AI has blind spots. We study three of them.</p></section>
+<section class="w"><div class="wide"><video muted loop playsinline preload="none" poster="/assets/film/stars.jpg" data-film aria-hidden="true"><source src="/assets/film/stars.mp4" type="video/mp4"></video></div></section>
+<section class="w s lab" id="lab-14"><div class="lm"><video muted loop playsinline preload="none" poster="/assets/film/chaouen.jpg" data-film aria-hidden="true"><source src="/assets/film/chaouen.mp4" type="video/mp4"></video></div><div><p class="kick">Human Signal</p><h2>How does a model learn a language that is rarely written down?</h2><p>Darija is spoken every day and written in several scripts, or not at all. We study how to record it, label it and measure whether the result is any good.</p><ul><li>Darija in Arabic and Latin script</li><li>Amazigh languages, starting with Tachelhit</li><li>Arabic dialects and African languages</li><li>Sentences that mix two languages</li></ul></div></section><section class="w s lab" id="lab-17"><div class="lm"><video muted loop playsinline preload="none" poster="/assets/film/typing.jpg" data-film aria-hidden="true"><source src="/assets/film/typing.mp4" type="video/mp4"></video></div><div><p class="kick">Model Integrity</p><h2>Can every failure become the data that fixes it?</h2><p>Some wrong answers contain no wrong step. We look for them, explain them and pair each one with a correction.</p><ul><li>Broken reasoning and invented facts</li><li>Finding failures in real model runs</li><li>Corrections a model can train on</li><li>Tests that stay out of the training data</li></ul></div></section><section class="w s lab" id="lab-19"><div class="lm"><video muted loop playsinline preload="none" poster="/assets/film/tangierair.jpg" data-film aria-hidden="true"><source src="/assets/film/tangierair.mp4" type="video/mp4"></video></div><div><p class="kick">Reality Systems</p><h2>How does an agent learn work by doing it?</h2><p>An agent that runs a shop has to live with yesterday’s decision. We build small economies where every action has a result that can be measured.</p><ul><li>Markets, wholesale, finance and logistics</li><li>Decisions with delayed consequences</li><li>Planning under uncertainty</li><li>Rewards that match real outcomes</li></ul></div></section>
+<section class="w s" id="papers"><div class="hd"><h2>Working papers</h2><a class="more" href="https://nobless-ai.pages.dev/research/" rel="noopener">The Blind Spots</a></div><div class="g3"><a class="card" href="https://nobless-ai.pages.dev/research/papers/the-unindexed-voice/" rel="noopener"><div class="m tall"><img src="/assets/archive/densmore.jpg" alt="Frances Densmore and Mountain Chief with a phonograph, 1916" loading="lazy"></div><h3>The Unindexed Voice</h3><p>What a speech collection for Darija and the Amazigh languages has to record, and how we will know whether it is good.</p><p class="meta"><b>Paper 01</b> Human Signal</p></a><a class="card" href="https://nobless-ai.pages.dev/research/papers/the-hidden-error/" rel="noopener"><div class="m tall"><img src="/assets/archive/moth.jpg" alt="Page of a 1947 logbook with a moth taped to it" loading="lazy"></div><h3>The Hidden Error</h3><p>A kind of failure in which every step checks out and the conclusion does not follow.</p><p class="meta"><b>Paper 02</b> Model Integrity</p></a><a class="card" href="https://nobless-ai.pages.dev/research/papers/the-connected-world/" rel="noopener"><div class="m tall"><img src="/assets/archive/soukmarrakech.jpg" alt="A souk in Marrakech, December 1912" loading="lazy"></div><h3>The Connected World</h3><p>Three models run the same simulated shop. The best earned under a third of what was possible.</p><p class="meta"><b>Paper 03</b> Reality Systems</p></a></div></section>
+<section class="w s cols" id="results"><h2>What we have measured</h2><div>
+<table><thead><tr><th scope="col">Simulated shop, 101 scenarios</th><th scope="col">Average points</th></tr></thead><tbody><tr><th scope="row">Best possible</th><td>130.2</td></tr><tr class="us"><th scope="row">nobless-data-ai-v3</th><td>40.9</td></tr><tr><th scope="row">Qwen2.5 0.5B Instruct</th><td>20.4</td></tr><tr><th scope="row">DeepSeek-R1 1.5B</th><td>12.9</td></tr></tbody></table>
+<p class="note">An internal test on synthetic data, with small models only. The training history of our model has not been checked by anyone outside. We have not yet measured speech, or the effect of our data on a model’s training.</p><p><a href="https://nobless-ai.pages.dev/frontier/" rel="noopener">All results, with files to download</a></p></div></section>
+<section class="w s cols"><h2>What comes next</h2><div><p>A speech benchmark for Darija. A controlled training run, with a score before and after. More simulated industries. Healthcare is planned as a future direction, and its scope is not defined yet.</p></div></section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="f-grid">
-      <div>
-        <a class="brand" href="/" aria-label="NOBLESS home"><img class="mk" src="/brand/mark.svg" alt="" width="28" height="28"><img class="wm" src="/brand/wordmark.svg" alt="NOBLESS" height="13"></a>
-        <p class="f-desc">Intelligence for everyone.<br>Founded in Morocco. Built for the world.</p>
-      </div>
-      <div><h4>Research</h4><ul><li><a href="/research#lab-14">LAB 14 · Multilingual</a></li><li><a href="/research#lab-17">LAB 17 · Failure</a></li><li><a href="/research#lab-19">LAB 19 · Reality Worlds</a></li></ul></div>
-      <div><h4>Products</h4><ul><li><a href="https://nobless-ai.pages.dev/" rel="noopener">NOBLESS.AI</a></li><li><a href="/#products">NOB.ai (soon)</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="/company">About</a></li><li><a href="/#safety">Safety</a></li></ul></div>
-      <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/nobless.world/" rel="noopener">Instagram</a></li></ul></div>
-    </div>
-    <div class="f-bottom">
-      <span>© <span id="yr">2026</span> NOBLESS. All rights reserved.</span>
-      <span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/security">Security</a></span>
-    </div>
-  </div>
-</footer>
-<script src="/main.js" defer></script>
+<footer><div class="w"><div class="fc"><div><h2>Products</h2><ul><li><a href="https://nobless-ai.pages.dev/" rel="noopener">NOBLESS.AI</a></li><li><a href="https://nobless-ai.pages.dev/multilingual/" rel="noopener">Multilingual</a></li><li><a href="https://nobless-ai.pages.dev/failure/" rel="noopener">Failure</a></li><li><a href="https://nobless-ai.pages.dev/worlds/" rel="noopener">Reality Worlds</a></li><li><a href="/products#nob-ai">NOB.ai (coming)</a></li><li><a href="https://nobless-ai.pages.dev/store/" rel="noopener">Data store</a></li></ul></div><div><h2>Research</h2><ul><li><a href="/research">Overview</a></li><li><a href="/research#papers">Papers</a></li><li><a href="https://nobless-ai.pages.dev/frontier/" rel="noopener">Benchmarks</a></li><li><a href="https://nobless-ai.pages.dev/research/" rel="noopener">The Blind Spots</a></li></ul></div><div><h2>Developers</h2><ul><li><a href="https://nobless-ai.pages.dev/developers/" rel="noopener">Developer centre</a></li><li><a href="https://nobless-ai.pages.dev/worlds/" rel="noopener">Souk demo</a></li><li><a href="https://huggingface.co/nobless-ai" rel="noopener">Hugging Face</a></li></ul></div><div><h2>Safety</h2><ul><li><a href="/safety">Our approach</a></li><li><a href="/security">Security</a></li><li><a href="/privacy">Privacy</a></li></ul></div><div><h2>Company</h2><ul><li><a href="/company">About</a></li><li><a href="/news">News</a></li><li><a href="https://nobless-ai.pages.dev/contact/" rel="noopener">Contact</a></li><li><a href="https://www.instagram.com/nobless.world/" rel="noopener">Instagram</a></li><li><a href="/terms">Terms</a></li></ul></div></div>
+<p class="fb"><span>NOBLESS © <span id="yr">2026</span></span><span>Founded in Morocco. Built for the world.</span></p>
+<p class="fn">Films: Pexels, for illustration. People shown are not customers. Old photographs: public domain or CC0, Wikimedia Commons. The view of Earth is a computer animation.</p>
+</div></footer>
+<script src="/site.js" defer></script>
 </body>
 </html>
