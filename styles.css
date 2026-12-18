@@ -222,3 +222,5 @@ footer a:hover{color:#fff}
   .soon{flex-direction:column;align-items:flex-start}
   .hero-foot{display:none}
 }
+/* The blur made the fixed menu sit inside the 72 px bar, so the open menu had no background */
+@media (max-width:1000px){.nav.solid,.nav.scrolled,.nav.open{background:#000;backdrop-filter:none;-webkit-backdrop-filter:none}}
